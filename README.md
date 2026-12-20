@@ -1,27 +1,103 @@
-# Intelligent PDF RAG Assistant
+# 📚 Intelligent PDF RAG Assistant
 
-An intelligent PDF-based Question Answering System built using **Retrieval-Augmented Generation (RAG)**. It allows users to ask questions about PDF documents and receive context-aware answers using LangChain, Hugging Face embeddings, ChromaDB, and Groq.
+An intelligent PDF-based Question Answering System built using **Retrieval-Augmented Generation (RAG)**. This application allows users to ask questions from PDF documents and receive context-aware answers using LangChain, Hugging Face embeddings, ChromaDB, and Groq LLM.
 
 ## 🚀 Features
 
-- **PDF Loading:** Extracts text from PDF documents using PyPDFLoader.
-- **Text Splitting:** Splits documents using RecursiveCharacterTextSplitter.
-- **Text Embeddings:** Converts text into vectors using the `thenlper/gte-small` embedding model.
-- **Vector Database:** Stores embeddings in ChromaDB.
-- **MMR Retrieval:** Retrieves relevant and diverse document chunks.
-- **LLM Integration:** Uses Groq API with a compatible language model to generate answers.
-- **Context-Aware Responses:** Generates answers based only on retrieved document context.
+- **PDF Document Loading:** Extracts text from PDF documents using PyPDFLoader.
+- **Text Chunking:** Splits documents into smaller overlapping chunks using RecursiveCharacterTextSplitter.
+- **Hugging Face Embeddings:** Uses the `thenlper/gte-small` model to generate text embeddings.
+- **Vector Database:** Stores document embeddings in ChromaDB.
+- **MMR Retrieval:** Uses Maximum Marginal Relevance to retrieve relevant and diverse document chunks.
+- **Groq LLM Integration:** Generates natural-language answers using Groq.
+- **Streamlit Interface:** Provides an interactive chatbot interface.
+- **Context-Aware Answers:** Generates responses based on retrieved PDF content.
+
+## 📸 Application Screenshots
+
+### 1. PDF Document
+
+The PDF document acts as the knowledge source for the RAG application.
+
+![PDF Content](Screenshots/pdf-content.png)
+
+### 2. Intelligent PDF RAG Assistant
+
+An interactive Streamlit interface where users can ask questions and receive answers based on the uploaded document content.
+
+![RAG Assistant](Screenshots/rag-assistant.png)
+
+### Example Query
+
+**Question:** Explain the Tanh activation function.
+
+The application retrieves relevant information from the PDF and generates a context-aware answer using Groq.
 
 ## 🛠️ Technologies Used
 
 - Python
 - LangChain
+- Streamlit
+- Groq API
 - Hugging Face
 - GTE-Small Embeddings
 - ChromaDB
-- Groq API
 - PyPDFLoader
-- python-dotenv
+- RecursiveCharacterTextSplitter
+
+## 🏗️ RAG Architecture
+
+```text
+        PDF Document
+             |
+             v
+       Document Loader
+             |
+             v
+        Text Splitter
+             |
+             v
+    Hugging Face Embeddings
+             |
+             v
+          ChromaDB
+             |
+             v
+       User Question
+             |
+             v
+        MMR Retriever
+             |
+             v
+   Retrieved Relevant Context
+             |
+             v
+          Groq LLM
+             |
+             v
+       Generated Answer
+```
+
+## 📂 Project Structure
+
+```text
+Intelligent-PDF-RAG-Assistant/
+│
+├── Chunking/
+├── Retrievers/
+├── VectorDB/
+├── document loaders/
+├── Screenshots/
+│   ├── pdf-content.png
+│   └── rag-assistant.png
+│
+├── main.py
+├── create_database.py
+├── UI_app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## ⚙️ Installation and Setup
 
@@ -29,6 +105,7 @@ An intelligent PDF-based Question Answering System built using **Retrieval-Augme
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/Intelligent-PDF-RAG-Assistant.git
+
 cd Intelligent-PDF-RAG-Assistant
 ```
 
@@ -36,6 +113,11 @@ cd Intelligent-PDF-RAG-Assistant
 
 ```bash
 python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```bash
 .venv\Scripts\activate
 ```
 
@@ -47,91 +129,64 @@ pip install -r requirements.txt
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root directory.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Never upload your actual `.env` file or API key to GitHub.
+Never upload your actual API key to GitHub.
 
-### 5. Add Your PDF
+### 5. Add Your PDF Document
 
-Place your PDF inside the `document loaders` folder and update its path in `ingest.py` if necessary.
+Place your PDF document inside the `document loaders` folder.
 
-### 6. Run Document Ingestion
+Update the PDF path in the database creation script if necessary.
 
-```bash
-python ingest.py
-```
+### 6. Create the Vector Database
 
-This extracts PDF text, creates chunks, generates embeddings, and stores them in ChromaDB.
-
-### 7. Run the RAG Application
+Run:
 
 ```bash
-python rag_app.py
+python create_database.py
 ```
 
-Ask questions about your PDF document. Type `0` to exit.
+This process loads the PDF, splits the text, generates embeddings, and stores them in ChromaDB.
 
-## 🔄 How It Works
+### 7. Run the Application
 
-1. Load the PDF document.
-2. Split the extracted text into overlapping chunks.
-3. Generate embeddings using Hugging Face.
-4. Store vectors in ChromaDB.
-5. Convert the user's question into an embedding.
-6. Retrieve relevant chunks using MMR.
-7. Pass the retrieved context and question to the Groq-powered LLM.
-8. Generate a context-aware answer.
+Launch the Streamlit interface:
 
-## 🏗️ RAG Architecture
-
-```text
-PDF Document
-     |
-     v
-Document Loader
-     |
-     v
-Text Splitter
-     |
-     v
-Hugging Face Embeddings
-     |
-     v
-ChromaDB Vector Store
-     |
-     v
-User Question
-     |
-     v
-MMR Retriever
-     |
-     v
-Retrieved Context + Question
-     |
-     v
-Groq LLM
-     |
-     v
-Generated Answer
+```bash
+streamlit run UI_app.py
 ```
+
+Start asking questions about your PDF document!
+
+## 🔍 How It Works
+
+1. The PDF document is loaded and its text is extracted.
+2. The extracted text is divided into smaller overlapping chunks.
+3. Hugging Face embeddings convert text chunks into numerical vectors.
+4. ChromaDB stores the generated embeddings.
+5. The user's question is converted into an embedding.
+6. MMR retrieves relevant and diverse document chunks.
+7. The retrieved context is passed to the Groq LLM.
+8. Groq generates a context-aware answer.
 
 ## 🔐 Security
 
-- Store API keys in environment variables.
-- Never upload `.env` to GitHub.
-- Exclude virtual environments and generated vector database files using `.gitignore`.
+- API keys are stored in environment variables.
+- `.env` files are excluded from GitHub.
+- Virtual environments and generated database files are excluded using `.gitignore`.
 
 ## 🎯 Future Improvements
 
-- Support multiple PDF documents.
-- Build a Streamlit-based user interface.
-- Add chat history.
-- Include source document references.
-- Improve retrieval techniques.
+- Support for multiple PDF documents.
+- PDF uploading directly through the Streamlit interface.
+- Chat history and conversational memory.
+- Source document references and page citations.
+- Improved retrieval techniques.
 
 ## 👨‍💻 Author
 
